@@ -1,0 +1,5 @@
+SYMBOL_FILL     = "█"
+SYMBOL_EMPTY    = "░"
+SYMBOL_ELLIPSIS = "…"
+SYMBOL_SPACE    = " "
+SYMBOL_NEWLINE  = "\n"
