@@ -28,7 +28,7 @@ def _format_name(name: str, length: int = 10) -> str:
         (name                + SYMBOL_SPACE * fill)
     )
 
-def _format_bar(value: int, max: int, length: int = 30) -> str:
+def _format_bar(value: int, max: int, length: int = 25) -> str:
     fill  = clamp(((value * length) // max), 1, (length - 1))
     empty = (length - fill)
     return (
