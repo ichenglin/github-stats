@@ -27,7 +27,7 @@ def _gist_format_name(name: str, length: int = 10) -> str:
     )
 
 def _gist_format_bar(value: int, max: int, length: int = 30) -> str:
-    fill  = ((value * length) // max)
+    fill  = min(((value * length) // max), (length - 1))
     empty = (length - fill)
     return (
         (SYMBOL_FILL  * fill) +
