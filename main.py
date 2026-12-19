@@ -30,5 +30,8 @@ def update():
 
 if __name__ == "__main__":
     while True:
-        update()
-        time.sleep(interval)
+        try:
+            update()
+        except Exception as exception:  # noqa: BLE001
+            print(f"Update Failed: {exception}")
+        time.sleep(interval - (time.time() % interval))

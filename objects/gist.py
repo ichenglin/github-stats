@@ -1,5 +1,3 @@
-from requests import Response
-
 from constants.gist import URL_GIST
 from objects.session import Session
 

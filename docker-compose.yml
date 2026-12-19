@@ -1,0 +1,7 @@
+services:
+    github-stats:
+        build: .
+        container_name: github-stats
+        env_file:
+            - .env
+        restart: unless-stopped
