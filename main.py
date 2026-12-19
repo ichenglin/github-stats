@@ -4,7 +4,7 @@ import time
 from dotenv import load_dotenv
 
 from modules.format import format_record
-from modules.lang import user_lang
+from modules.lang import user_lang, user_repo
 from objects.gist import Gist
 from objects.session import Session
 
@@ -21,11 +21,13 @@ gist = Gist(
 )
 
 def update():
+    print("Reading Repositories...")
+    repositories = user_repo(session)
     print("Reading Languages...")
-    languages = user_lang(session)
-    formatted = format_record(languages)
+    languages     = user_lang(session, repositories)
+    languages_fmt = format_record(languages)
     print("Updating Gist...")
-    gist.update(session, formatted)
+    gist.update(session, languages_fmt)
     print("Gist Updated")
 
 if __name__ == "__main__":

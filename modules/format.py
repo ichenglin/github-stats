@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 from constants.format import (
     SYMBOL_ELLIPSIS,
     SYMBOL_EMPTY,
@@ -5,20 +7,10 @@ from constants.format import (
     SYMBOL_NEWLINE,
     SYMBOL_PERCENT,
     SYMBOL_SPACE,
+    SYMBOL_STAR,
 )
 from utils.math import clamp
 
-
-def format_record(records: dict, spacing: int = 5) -> str:
-    total     = sum   (records.values())
-    most      = max   (records.values())
-    ordered   = sorted(records.items(), key=lambda x: x[1], reverse=True)
-    separator = (SYMBOL_SPACE * spacing)
-    return SYMBOL_NEWLINE.join([(
-        _format_name (name)        + separator +
-        _format_bar  (value, most) + separator +
-        _format_value(value, total)
-    ) for name, value in ordered])
 
 def _format_name(name: str, length: int = 10) -> str:
     exceed = (len(name) > length)
@@ -36,9 +28,24 @@ def _format_bar(value: int, max: int, length: int = 25) -> str:
         (SYMBOL_EMPTY * empty)
     )
 
-def _format_value(value: int, total: int, width: int = 5) -> str:
+def _format_percentage(value: int, total: int, width: int = 5) -> str:
     percentage = ((value * 100) / total)
     whole      = int(percentage)
     digits     = len(str(whole))
     decimals   = max(0, width - digits - 2)
     return f"{percentage:.{decimals}f}{SYMBOL_SPACE}{SYMBOL_PERCENT}"
+
+def _format_stars(value: int, total: int) -> str:
+    width = len(str(total))
+    return f"{value:>{width}}{SYMBOL_SPACE}{SYMBOL_STAR}"
+
+def format_record(records: dict, spacing: int = 5, format: Callable[[str, int], str] = _format_percentage) -> str:
+    total     = sum   (records.values())
+    most      = max   (records.values())
+    ordered   = sorted(records.items(), key=lambda x: x[1], reverse=True)
+    separator = (SYMBOL_SPACE * spacing)
+    return SYMBOL_NEWLINE.join([(
+        _format_name (name)        + separator +
+        _format_bar  (value, most) + separator +
+        format       (value, total)
+    ) for name, value in ordered])

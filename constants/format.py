@@ -1,5 +1,6 @@
 SYMBOL_FILL     = "█"
 SYMBOL_EMPTY    = "░"
+SYMBOL_STAR     = "★"
 SYMBOL_ELLIPSIS = "…"
 SYMBOL_PERCENT  = "%"
 SYMBOL_SPACE    = " "

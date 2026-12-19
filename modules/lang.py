@@ -11,12 +11,11 @@ def repo_lang(session: Session, repository: str) -> dict:
     ))
     return (response.json() if (response.status_code == 200) else {})
 
-def user_repo(session: Session) -> list:
-    return session.request_get_list(URL_REPO, {"affiliation": "owner"})
+def user_repo(session: Session, max_repo: (int | None) = None) -> list:
+    return session.request_get_list(URL_REPO, {"affiliation": "owner"})[:max_repo]
 
-def user_lang(session: Session, max_repo: (int | None) = None) -> dict:
-    repositories = user_repo(session)[:max_repo]
-    languages    = Counter()
+def user_lang(session: Session, repositories: list[dict]) -> dict:
+    languages = Counter()
     for repository in repositories:
         language  =  repo_lang(session, repository["name"])
         languages += Counter(language)
