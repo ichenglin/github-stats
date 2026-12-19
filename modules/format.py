@@ -1,4 +1,4 @@
-from constants.gist import (
+from constants.format import (
     SYMBOL_ELLIPSIS,
     SYMBOL_EMPTY,
     SYMBOL_FILL,
@@ -7,18 +7,18 @@ from constants.gist import (
 )
 
 
-def gist_format(records: dict, spacing: int = 5) -> str:
+def format_record(records: dict, spacing: int = 5) -> str:
     total     = sum   (records.values())
     most      = max   (records.values())
     ordered   = sorted(records.items(), key=lambda x: x[1], reverse=True)
     separator = (SYMBOL_SPACE * spacing)
     return SYMBOL_NEWLINE.join([(
-        _gist_format_name (name)        + separator +
-        _gist_format_bar  (value, most) + separator +
-        _gist_format_value(value, total)
+        _format_name (name)        + separator +
+        _format_bar  (value, most) + separator +
+        _format_value(value, total)
     ) for name, value in ordered])
 
-def _gist_format_name(name: str, length: int = 10) -> str:
+def _format_name(name: str, length: int = 10) -> str:
     exceed = (len(name) > length)
     fill   = (length - len(name))
     return (
@@ -26,7 +26,7 @@ def _gist_format_name(name: str, length: int = 10) -> str:
         (name                + SYMBOL_SPACE * fill)
     )
 
-def _gist_format_bar(value: int, max: int, length: int = 30) -> str:
+def _format_bar(value: int, max: int, length: int = 30) -> str:
     fill  = min(((value * length) // max), (length - 1))
     empty = (length - fill)
     return (
@@ -34,7 +34,7 @@ def _gist_format_bar(value: int, max: int, length: int = 30) -> str:
         (SYMBOL_EMPTY * empty)
     )
 
-def _gist_format_value(value: int, total: int, width: int = 5) -> str:
+def _format_value(value: int, total: int, width: int = 5) -> str:
     percentage = (value / total)
     whole      = int(percentage * 100)
     digits     = len(str(whole))
