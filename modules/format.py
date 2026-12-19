@@ -6,6 +6,7 @@ from constants.format import (
     SYMBOL_PERCENT,
     SYMBOL_SPACE,
 )
+from utils.math import clamp
 
 
 def format_record(records: dict, spacing: int = 5) -> str:
@@ -28,7 +29,7 @@ def _format_name(name: str, length: int = 10) -> str:
     )
 
 def _format_bar(value: int, max: int, length: int = 30) -> str:
-    fill  = min(((value * length) // max), (length - 1))
+    fill  = clamp(((value * length) // max), 1, (length - 1))
     empty = (length - fill)
     return (
         (SYMBOL_FILL  * fill) +
