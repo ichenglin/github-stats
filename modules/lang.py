@@ -20,3 +20,7 @@ def user_lang(session: Session, repositories: list[dict]) -> dict:
         language  =  repo_lang(session, repository["name"])
         languages += Counter(language)
     return languages
+
+def user_star(session: Session, repositories: list[dict]) -> dict:
+    public = filter((lambda repository: (repository["visibility"] == "public")), repositories)
+    return {repository["name"]: repository["stargazers_count"] for repository in public}

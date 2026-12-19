@@ -3,8 +3,8 @@ import time
 
 from dotenv import load_dotenv
 
-from modules.format import format_record
-from modules.lang import user_lang, user_repo
+from modules.format import _format_stars, format_record
+from modules.lang import user_lang, user_repo, user_star
 from objects.gist import Gist
 from objects.session import Session
 
@@ -15,19 +15,26 @@ session  = Session(
     username=os.getenv("GITHUB_USERNAME"),
     token   =os.getenv("GITHUB_TOKEN")
 )
-gist = Gist(
-    id  =os.getenv("GIST_ID"),
-    name=os.getenv("GIST_NAME")
+languages = Gist(
+    id  =os.getenv("LANGUAGES_ID"),
+    name=os.getenv("LANGUAGES_NAME")
+)
+popular = Gist(
+    id  =os.getenv("POPULAR_ID"),
+    name=os.getenv("POPULAR_NAME")
 )
 
 def update():
     print("Reading Repositories...")
-    repositories = user_repo(session)
+    repositories   = user_repo    (session)
+    popular_data   = user_star    (session,      repositories)
+    popular_format = format_record(popular_data, _format_stars)
     print("Reading Languages...")
-    languages     = user_lang(session, repositories)
-    languages_fmt = format_record(languages)
+    languages_data   = user_lang    (session, repositories)
+    languages_format = format_record(languages_data)
     print("Updating Gist...")
-    gist.update(session, languages_fmt)
+    languages.update(session, languages_format)
+    popular.update  (session, popular_format)
     print("Gist Updated")
 
 if __name__ == "__main__":

@@ -20,8 +20,8 @@ def _format_name(name: str, length: int = 10) -> str:
         (name                + SYMBOL_SPACE * fill)
     )
 
-def _format_bar(value: int, max: int, length: int = 25) -> str:
-    fill  = clamp(((value * length) // max), 1, (length - 1))
+def _format_bar(value: int, largest: int, length: int = 25) -> str:
+    fill  = clamp(((value * length) // max(largest, 1)), 1, (length - 1))
     empty = (length - fill)
     return (
         (SYMBOL_FILL  * fill) +
@@ -39,7 +39,7 @@ def _format_stars(value: int, total: int) -> str:
     width = len(str(total))
     return f"{value:>{width}}{SYMBOL_SPACE}{SYMBOL_STAR}"
 
-def format_record(records: dict, spacing: int = 5, format: Callable[[str, int], str] = _format_percentage) -> str:
+def format_record(records: dict, format: Callable[[str, int], str] = _format_percentage, spacing: int = 5) -> str:
     total     = sum   (records.values())
     most      = max   (records.values())
     ordered   = sorted(records.items(), key=lambda x: x[1], reverse=True)
