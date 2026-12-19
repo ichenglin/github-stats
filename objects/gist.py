@@ -9,8 +9,9 @@ class Gist:
         self.id   = id
         self.name = name
 
-    def update(self, session: Session, content: str) -> Response:
+    def update(self, session: Session, content: str) -> None:
         body = {"files": {
             self.name: {"content": content}
         }}
-        return session.request_patch(URL_GIST.format(id=self.id), body)
+        response = session.request_patch(URL_GIST.format(id=self.id), body)
+        response.raise_for_status()

@@ -1,4 +1,5 @@
 import os
+import time
 
 from dotenv import load_dotenv
 
@@ -9,7 +10,8 @@ from objects.session import Session
 
 load_dotenv()
 
-session = Session(
+interval = int(os.getenv("UPDATE_INTERVAL"))
+session  = Session(
     username=os.getenv("GITHUB_USERNAME"),
     token   =os.getenv("GITHUB_TOKEN")
 )
@@ -18,7 +20,15 @@ gist = Gist(
     name=os.getenv("GIST_NAME")
 )
 
-lang    = user_lang(session, 10)
-display = format_record(lang)
-gist.update(session, display)
-print(display)
+def update():
+    print("Reading Languages...")
+    languages = user_lang(session)
+    formatted = format_record(languages)
+    print("Updating Gist...")
+    gist.update(session, formatted)
+    print("Gist Updated")
+
+if __name__ == "__main__":
+    while True:
+        update()
+        time.sleep(interval)
