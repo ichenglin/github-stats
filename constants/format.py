@@ -1,5 +1,6 @@
 SYMBOL_FILL     = "█"
 SYMBOL_EMPTY    = "░"
 SYMBOL_ELLIPSIS = "…"
+SYMBOL_PERCENT  = "%"
 SYMBOL_SPACE    = " "
 SYMBOL_NEWLINE  = "\n"

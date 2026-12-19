@@ -1,0 +1,1 @@
+URL_GIST = "https://api.github.com/gists/{id}"

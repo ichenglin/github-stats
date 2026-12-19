@@ -5,14 +5,14 @@ from objects.session import Session
 
 
 def repo_lang(session: Session, repository: str) -> dict:
-    response = session.get_request(URL_LANG.format(
+    response = session.request_get(URL_LANG.format(
         username  =session.username,
         repository=repository
     ))
     return (response.json() if (response.status_code == 200) else {})
 
 def user_repo(session: Session) -> list:
-    return session.get_list(URL_REPO, {"affiliation": "owner"})
+    return session.request_get_list(URL_REPO, {"affiliation": "owner"})
 
 def user_lang(session: Session, max_repo: (int | None) = None) -> dict:
     repositories = user_repo(session)[:max_repo]

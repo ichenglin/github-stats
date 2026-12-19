@@ -3,6 +3,7 @@ from constants.format import (
     SYMBOL_EMPTY,
     SYMBOL_FILL,
     SYMBOL_NEWLINE,
+    SYMBOL_PERCENT,
     SYMBOL_SPACE,
 )
 
@@ -35,8 +36,8 @@ def _format_bar(value: int, max: int, length: int = 30) -> str:
     )
 
 def _format_value(value: int, total: int, width: int = 5) -> str:
-    percentage = (value / total)
-    whole      = int(percentage * 100)
+    percentage = ((value * 100) / total)
+    whole      = int(percentage)
     digits     = len(str(whole))
     decimals   = max(0, width - digits - 2)
-    return f"{percentage:.{decimals}%}"
+    return f"{percentage:.{decimals}f}{SYMBOL_SPACE}{SYMBOL_PERCENT}"
